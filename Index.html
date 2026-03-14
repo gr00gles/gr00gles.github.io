@@ -1,117 +1,239 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.5">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greg's Stream Hub</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #121212;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ── Briefing Screen ── */
+    .briefing {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #121212;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(100%);
+      animation: slideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    }
+
+    @keyframes slideUp {
+      to { transform: translateY(0); }
+    }
+
+    .briefing-title {
+      font-size: 2.5rem;
+      color: #00e0ff;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.6s ease forwards 0.9s;
+    }
+
+    .briefing-subtitle {
+      font-size: 1.1rem;
+      color: #aaa;
+      margin-top: 0.75rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.5s ease forwards 1.2s;
+    }
+
+    .briefing-line {
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #00e0ff, transparent);
+      margin-top: 1.5rem;
+      animation: expandLine 0.8s ease forwards 1.6s;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes expandLine {
+      to { width: 200px; }
+    }
+
+    /* ── Transition: briefing fades/lifts to reveal hub ── */
+    .briefing.transition-out {
+      animation: liftAway 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes liftAway {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-40px) scale(1.02);
+      }
+    }
+
+    /* ── Hub Content ── */
+    .hub {
+      padding: 2rem;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .hub.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1 {
+      color: #00e0ff;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .link-card {
+      background: #1f1f1f;
+      border-radius: 12px;
+      padding: 1rem;
+      transition: background 0.3s ease, transform 0.3s ease;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(25px);
+    }
+
+    .link-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .link-card:hover {
+      background: #292929;
+      transform: translateY(-3px);
+    }
+
+    .link-card img {
+      max-width: 50px;
+      margin-bottom: 0.5rem;
+    }
+
+    .link-card a {
+      display: block;
+      color: #00e0ff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+    }
+
+    .desktop-tip {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    .desktop-tip strong {
+      color: #fff;
+    }
   </style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="en"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Greg's Stream Hub&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: #121212;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 2rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>h1 {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #00e0ff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 2rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.link-grid {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 1.5rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 900px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.link-card {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #1f1f1f;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 1rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: background 0.3s ease;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.link-card:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #292929;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.link-card img {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 50px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 0.5rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.link-card a {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #00e0ff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.1rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0.5rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.desktop-tip {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 2rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #aaa;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.desktop-tip strong {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1&gt;Greg's Stream Hub&lt;/h1&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="link-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="link-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="https://www.google.com/s2/favicons?domain=streameast.to" alt="StreamEast" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="https://streameast.to" target="_blank"&gt;StreamEast&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="link-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="https://www.google.com/s2/favicons?domain=streamhunter.to" alt="StreamHunter" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="https://streamhunter.to" target="_blank"&gt;StreamHunter&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="link-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="https://www.google.com/s2/favicons?domain=sportsurge.net" alt="SportSurge" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="https://sportsurge.net" target="_blank"&gt;SportSurge&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="link-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="https://www.google.com/s2/favicons?domain=crackstreams.biz" alt="CrackStreams" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="https://crackstreams.biz" target="_blank"&gt;CrackStreams&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="link-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="https://www.google.com/s2/favicons?domain=espn.com" alt="ESPN" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="https://www.espn.com" target="_blank"&gt;ESPN&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="link-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;img src="https://www.google.com/s2/favicons?domain=tv.youtube.com" alt="YouTube TV" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="https://tv.youtube.com" target="_blank"&gt;YouTube TV&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="desktop-tip"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>If video appears squished or centered, &lt;strong&gt;enable Desktop Site&lt;/strong&gt; in your browser settings.&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>You can also rotate to landscape or zoom to fill screen.</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+
+  <!-- Briefing Intro -->
+  <div class="briefing" id="briefing">
+    <div class="briefing-title">Greg's Stream Hub</div>
+    <div class="briefing-subtitle">Your streams, one tap away</div>
+    <div class="briefing-line"></div>
+  </div>
+
+  <!-- Main Hub Content (hidden behind briefing) -->
+  <div class="hub" id="hub">
+    <h1>Greg's Stream Hub</h1>
+
+    <div class="link-grid" id="linkGrid">
+      <div class="link-card">
+        <img src="https://www.google.com/s2/favicons?domain=streameast.to" alt="StreamEast" />
+        <a href="https://streameast.to" target="_blank">StreamEast</a>
+      </div>
+      <div class="link-card">
+        <img src="https://www.google.com/s2/favicons?domain=streamhunter.to" alt="StreamHunter" />
+        <a href="https://streamhunter.to" target="_blank">StreamHunter</a>
+      </div>
+      <div class="link-card">
+        <img src="https://www.google.com/s2/favicons?domain=sportsurge.net" alt="SportSurge" />
+        <a href="https://sportsurge.net" target="_blank">SportSurge</a>
+      </div>
+      <div class="link-card">
+        <img src="https://www.google.com/s2/favicons?domain=crackstreams.biz" alt="CrackStreams" />
+        <a href="https://crackstreams.biz" target="_blank">CrackStreams</a>
+      </div>
+      <div class="link-card">
+        <img src="https://www.google.com/s2/favicons?domain=espn.com" alt="ESPN" />
+        <a href="https://www.espn.com" target="_blank">ESPN</a>
+      </div>
+      <div class="link-card">
+        <img src="https://www.google.com/s2/favicons?domain=tv.youtube.com" alt="YouTube TV" />
+        <a href="https://tv.youtube.com" target="_blank">YouTube TV</a>
+      </div>
+    </div>
+
+    <div class="desktop-tip">
+      If video appears squished or centered, <strong>enable Desktop Site</strong> in your browser settings.<br>
+      You can also rotate to landscape or zoom to fill screen.
+    </div>
+  </div>
+
+  <script>
+    const briefing = document.getElementById('briefing');
+    const hub = document.getElementById('hub');
+    const cards = document.querySelectorAll('.link-card');
+
+    // After briefing displays, transition it out and reveal the hub
+    setTimeout(() => {
+      briefing.classList.add('transition-out');
+
+      // As briefing lifts away, fade in the hub
+      setTimeout(() => {
+        hub.classList.add('visible');
+
+        // Stagger each card's entrance
+        cards.forEach((card, i) => {
+          setTimeout(() => {
+            card.classList.add('visible');
+          }, 100 * i);
+        });
+      }, 300);
+
+      // Remove briefing from DOM after animation completes
+      setTimeout(() => {
+        briefing.remove();
+      }, 1000);
+    }, 2800);
+  </script>
+
 </body>
 </html>
